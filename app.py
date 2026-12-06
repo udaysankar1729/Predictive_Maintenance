@@ -39,7 +39,7 @@ def load_model(path):
 payload = load_model(model_path)
 
 if payload is None:
-    st.error("⚠️ Trained model pipeline file (`best_model.pkl`) not found! Please place it in the same directory.")
+    st.error("Trained model pipeline file (`best_model.pkl`) not found! Please place it in the same directory.")
 else:
     model = payload['model']
     feature_names = payload['feature_names']
@@ -61,7 +61,7 @@ else:
         engine_rpm, lub_oil_pressure, fuel_pressure, coolant_pressure, lub_oil_temp, coolant_temp
     ]], columns=feature_names)
 
-    st.subheader("📊 Current Input Sensor Status")
+    st.subheader("Current Input Sensor Status")
     st.dataframe(input_data)
 
     # Trigger Prediction on user request
@@ -70,13 +70,13 @@ else:
         prediction_proba = model.predict_proba(input_data)[0] if hasattr(model, "predict_proba") else None
 
         st.markdown("--- ")
-        st.subheader("🎯 Prognosis Result")
+        st.subheader("Prognosis Result")
         
         if prediction == 1:
-            st.error("🚨 **Engine Status: FAULTY / RISK DETECTED**")
+            st.error("" **Engine Status: FAULTY / RISK DETECTED**")
             st.markdown("**Recommendation**: The engine is showing abnormal thermodynamic patterns. Schedule immediate inspection or service before operation.")
         else:
-            st.success("✅ **Engine Status: NORMAL / HEALTHY**")
+            st.success("**Engine Status: NORMAL / HEALTHY**")
             st.markdown("**Recommendation**: Engine parameters are operating safely within normal ranges. Normal operations may continue.")
 
         if prediction_proba is not None:
