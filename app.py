@@ -73,7 +73,7 @@ else:
         st.subheader("Prognosis Result")
         
         if prediction == 1:
-            st.error("" **Engine Status: FAULTY / RISK DETECTED**")
+            st.error("**Engine Status: FAULTY / RISK DETECTED**")
             st.markdown("**Recommendation**: The engine is showing abnormal thermodynamic patterns. Schedule immediate inspection or service before operation.")
         else:
             st.success("**Engine Status: NORMAL / HEALTHY**")
